@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Prescriptions - GreenLife Pharmacy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" />
+  <link rel="stylesheet" href="/main.css" />
+  <link rel="stylesheet" href="/myprescriptions.css" />
+</head>
+<body>
+
+  <%- include('includes/navigation.ejs') %>
+
+  <!-- MAIN CONTENT -->
+  <main class="presclist-main container">
+
+    <div class="presclist-header">
+      <div>
+        <h1>My Prescriptions</h1>
+        <p>View the status of your uploaded prescriptions.</p>
+      </div>
+
+    </div>
+
+    <% if (typeof errorMessage !== "undefined" && errorMessage) { %>
+      <p style="color:red; margin-bottom:10px;"><%= errorMessage %></p>
+    <% } %>
+
+    <!-- List of prescriptions -->
+    <section class="presclist-list">
+
+      <% if (!prescriptions || prescriptions.length === 0) { %>
+
+        <p>You have not uploaded any prescriptions yet.</p>
+
+      <% } else { %>
+
+        <% for (let i = 0; i < prescriptions.length; i++) { 
+             const p = prescriptions[i];
+             let statusClass = "status-pending";
+             if (p.status === "Approved") {
+               statusClass = "status-approved";
+             } else if (p.status === "Rejected") {
+               statusClass = "status-rejected";
+             }
+        %>
+          <article class="presclist-card">
+            <div class="presclist-row">
+              <div>
+                <p class="presclist-id">Prescription #<%= p.prescription_id %></p>
+                <p class="presclist-date">
+                  Uploaded on:
+                  <%= p.created_at %>
+                </p>
+              </div>
+              <span class="presc-status <%= statusClass %>">
+                <%= p.status %>
+              </span>
+            </div>
+
+            <div class="presclist-body">
+              <p class="presclist-medicine">
+                Related medicine:
+                <%= p.related_medicine ? p.related_medicine : "Not specified" %>
+              </p>
+              <p class="presclist-note">
+                <% if (p.pharmacist_comment) { %>
+                  Pharmacist comment: <%= p.pharmacist_comment %>
+                <% } else if (p.notes) { %>
+                  Notes: <%= p.notes %>
+                <% } else { %>
+                  No additional notes.
+                <% } %>
+              </p>
+            </div>
+
+            <div class="presclist-footer">
+              <% if (p.file_path) { %>
+                <a href="/<%= p.file_path %>" class="presclist-link" target="_blank">
+                  View file
+                </a>
+              <% } else { %>
+                <span class="presclist-link" style="opacity:0.7; cursor:default;">
+                  No file available
+                </span>
+              <% } %>
+            </div>
+          </article>
+        <% } %>
+
+      <% } %>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="page-footer">
+    © 2025 GreenLife Pharmacy – All Rights Reserved.
+  </footer>
+
+</body>
+</html>

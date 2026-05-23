@@ -1,0 +1,232 @@
+
+    :root {
+      --primary: #16a34a;
+      --primary-dark: #0f7a37;
+      --accent: #22c55e;
+      --bg: #f6fdf8;
+      --text: #093018;
+      --muted: #657c6f;
+      --white: #ffffff;
+      --shadow-soft: 0 8px 20px rgba(22, 163, 74, 0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    
+    /* CART PAGE */
+
+    .page-title {
+      margin-top: 10px;
+      margin-bottom: 15px;
+    }
+
+    .page-title h1 {
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+      color: var(--primary-dark);
+    }
+
+    .page-title p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 2.2fr 1.1fr;
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    @media (max-width: 900px) {
+      .cart-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* CART ITEMS TABLE */
+
+    .cart-box {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2f2e6;
+    }
+
+    .cart-box h2 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: var(--primary-dark);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    thead {
+      background: #ecf8ef;
+    }
+
+    th, td {
+      padding: 8px 6px;
+      text-align: left;
+    }
+
+    th {
+      font-weight: 600;
+      color: #43564a;
+      border-bottom: 1px solid #d7e7db;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #edf4ef;
+    }
+
+    .product-info-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .product-info-cell img {
+      width: 45px;
+      height: 45px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid #d7e7db;
+    }
+
+    .product-name {
+      font-weight: 500;
+      color: #123322;
+    }
+
+    .product-category {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .qty-input {
+      width: 55px;
+      padding: 4px;
+      border-radius: 6px;
+      border: 1px solid #c8ddcf;
+      text-align: center;
+    }
+
+    .remove-btn {
+      border: none;
+      background: transparent;
+      color: #b91c1c;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .empty-cart {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 15px 0;
+    }
+
+    /* SUMMARY BOX */
+
+    .summary-box {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2f2e6;
+      height: fit-content;
+    }
+
+    .summary-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--primary-dark);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: #3f5246;
+    }
+
+    .summary-row.total {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid #d7e7db;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .summary-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    .summary-btn {
+      width: 100%;
+      padding: 8px 0;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      background: var(--primary);
+      color: white;
+    }
+
+    .summary-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--primary-dark);
+      cursor: pointer;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: var(--primary-dark);
+      color: white;
+      text-align: center;
+      padding: 10px 0;
+      font-size: 0.8rem;
+    }

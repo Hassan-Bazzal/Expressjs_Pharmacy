@@ -1,0 +1,138 @@
+:root {
+  --primary: #16a34a;
+  --primary-dark: #0f7a37;
+  --accent: #22c55e;
+  --bg: #f6fdf8;
+  --text: #093018;
+  --muted: #657c6f;
+  --white: #ffffff;
+}
+
+/* if already global in main.css you can remove body/container here */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Poppins", sans-serif;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* UPLOAD PRESCRIPTION PAGE */
+
+.presc-main {
+  padding: 20px 0 35px;
+  min-height: calc(100vh - 140px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.presc-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--white);
+  border-radius: 14px;
+  padding: 18px 16px 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  border: 1px solid #e2f2e6;
+}
+
+.presc-card h1 {
+  font-size: 1.5rem;
+  color: var(--primary-dark);
+  margin-bottom: 6px;
+}
+
+.presc-text {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.presc-form {
+  font-size: 0.9rem;
+}
+
+.presc-group {
+  margin-bottom: 10px;
+}
+
+.presc-group label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+  color: #425448;
+}
+
+.presc-group input,
+.presc-group textarea {
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid #c8ddcf;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.presc-group input[type="file"] {
+  padding: 5px 0;
+}
+
+.presc-group input:focus,
+.presc-group textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.25);
+}
+
+.presc-group textarea {
+  resize: vertical;
+}
+
+.field-hint {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.presc-btn {
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 0;
+  border-radius: 999px;
+  border: none;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.presc-btn:hover {
+  background: var(--primary-dark);
+}
+
+.presc-small-link {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.presc-small-link a {
+  color: var(--primary-dark);
+  font-weight: 500;
+}
+
+/* FOOTER */
+
+.page-footer {
+  background-color: var(--primary-dark);
+  color: white;
+  text-align: center;
+  padding: 10px 0;
+  font-size: 0.8rem;
+}

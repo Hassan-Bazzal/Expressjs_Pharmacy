@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= pageTitle %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/HomeStyle.css" />
+  <link rel="stylesheet" href="/main.css" />
+</head>
+<body>
+
+<%- include('includes/navigation.ejs') %>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+
+        <!-- Left -->
+        <div>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            <span>24/7 Online Pharmacy Service</span>
+          </div>
+
+          <h1 class="hero-title">
+            Fast, safe delivery of your <span>medicines</span> to your door.
+          </h1>
+
+          <p class="hero-subtitle">
+            Order prescription and over-the-counter medicines from the comfort of your home.
+            Certified pharmacists review every order.
+          </p>
+
+      
+         
+        </div>
+
+  
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-pill-bg"></div>
+            <div class="hero-visual-main">
+              <div class="hero-visual-header">
+                <div>
+                  <div class="hero-visual-title">Today’s essentials</div>
+                  <div style="font-size: 0.8rem; color: var(--muted);">
+                    Stay stocked on daily medications.
+                  </div>
+                </div>
+                <div class="hero-visual-chip">Pharmacist Approved</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Shop by Category</h2>
+          <p class="section-subtitle">Quickly find what you need.</p>
+        </div>
+      </div>
+
+<div class="categories-grid">
+  <% if (categories && categories.length > 0) { %>
+    <% for (let i = 0; i < categories.length; i++) { %>
+      <a href="/shops/shop?category=<%= categories[i].category_id %>" class="category-card">
+        <div class="category-label"><%= categories[i].name %></div>
+        <div class="category-pill">
+          <%= categories[i].description ? categories[i].description : "View products" %>
+        </div>
+      </a>
+    <% } %>
+  <% } else { %>
+    <p>No categories available.</p>
+  <% } %>
+</div>
+
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Featured Products</h2>
+          <p class="section-subtitle">Popular items our customers love.</p>
+        </div>
+      </div>
+
+      <div class="products-grid">
+        <% if (featuredProducts && featuredProducts.length > 0) { %>
+          <% featuredProducts.forEach(p => { %>
+            <div class="product-card">
+              <span class="product-tag"><%= p.category_name %></span>
+
+              <div class="product-name"><%= p.name %></div>
+
+              <div class="product-meta">
+                <%= p.description ? p.description : "" %>
+              </div>
+
+              <div class="product-footer">
+                <span class="product-price">$<%= p.price %></span>
+<% if (isAuthenticated) { %>
+                <form action="/carts/add-from-index" method="POST" onsubmit="return confirmAddToCart('<%= p.name %>');">
+                  <input type="hidden" name="productId" value="<%= p.product_id %>">
+                  <button type="submit" class="product-add">Add to Cart</button>
+                </form>
+<% } %>
+              </div>
+              
+            </div>
+          <% }) %>
+        <% } else { %>
+          <p>No featured products found.</p>
+        <% } %>
+      </div>
+    </div>
+  </section>
+<section>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">How it works</h2>
+            <p class="section-subtitle">Order your medicines in three simple steps.</p>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-title">Browse &amp; add to cart</div>
+            <div class="step-text">
+              Explore our catalog and add medicines, vitamins and personal care items to your cart.
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-title">Upload prescription</div>
+            <div class="step-text">
+              For prescription medicines, upload a clear photo of your prescription for pharmacist review.
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-title">Track your order</div>
+            <div class="step-text">
+              Complete checkout securely and track your order status from your dashboard.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      © <span id="year"></span> GreenLife Pharmacy. All rights reserved.
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</footer>
+  <script>
+    function confirmAddToCart(productName) {
+      return confirm("Are you sure you want to add " + productName + " to your cart?");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Manage Products - GreenLife Pharmacy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+ 
+  <link rel="stylesheet" href="/main.css" />
+ 
+  <link rel="stylesheet" href="/admin-products.css" />
+</head>
+<body>
+
+  <div class="admin-layout">
+
+    <%- include('includes/admin-sidebar.ejs') %>
+
+    <!-- MAIN AREA -->
+    <main class="admin-main">
+
+      <!-- TOP BAR -->
+      <header class="admin-topbar">
+        <div>
+          <h1>Manage Products</h1>
+          <p>View, add, and edit pharmacy products.</p>
+        </div>
+        <div class="admin-topbar-user">
+          <span class="admin-user-name">Admin</span>
+        </div>
+      </header>
+
+      <% if (errorMessage) { %>
+        <p style="color:red; margin: 0 0 10px 10px;"><%= errorMessage %></p>
+      <% } %>
+
+      <!-- LAYOUT: LIST + FORM -->
+      <section class="product-layout">
+
+        <!-- LEFT: PRODUCT LIST -->
+        <div class="panel product-list-panel">
+          <div class="panel-header">
+            <h2>Products</h2>
+
+            <!-- server-side search -->
+            <form action="/admins/admin-products" method="get">
+              <input
+                type="text"
+                name="search"
+                id="productSearch"
+                class="search-input"
+                placeholder="Search by name..."
+                value="<%= searchQuery || '' %>"
+              >
+            </form>
+          </div>
+
+          <table class="admin-table" id="productsTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price ($)</th>
+                <th>Stock</th>
+                <th>Rx</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (!products || products.length === 0) { %>
+                <tr>
+                  <td colspan="7" class="empty-row">No products found.</td>
+                </tr>
+              <% } else { %>
+                <% for (let p of products) { %>
+                  <tr
+                    data-id="<%= p.product_id %>"
+                    data-name="<%= p.name %>"
+                    data-category="<%= p.category_name %>"
+                    data-price="<%= p.price %>"
+                    data-stock="<%= p.stock %>"
+                    data-rx="<%= p.requires_prescription %>"
+                    data-image="<%= p.image_url || '' %>"
+                    data-description="<%= p.description || '' %>"
+                  >
+                    <td><%= p.product_id %></td>
+                    <td><%= p.name %></td>
+                    <td><%= p.category_name %></td>
+                    <td><%= p.price %></td>
+                    <td><%= p.stock %></td>
+                    <td><%= Number(p.requires_prescription) === 1 ? 'Yes' : 'No' %></td>
+                    <td>  <a href="/admins/admin-products?edit=<%= p.product_id %>&search=<%= searchQuery || '' %>" class="btn-small">
+  Edit
+  </a>
+</td>
+                  </tr>
+                <% } %>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- RIGHT: ADD / EDIT FORM -->
+       <div class="panel product-form-panel">
+  <div class="panel-header">
+    <h2 id="formTitle">
+      <%= editingProduct ? "Edit Product" : "Add Product" %>
+    </h2>
+  </div>
+
+  <form
+    id="productForm"
+    class="product-form"
+    method="post"
+    action="<%= editingProduct
+              ? ('/admins/edit-product/' + editingProduct.product_id)
+              : '/admins/add-product' %>"
+              enctype="multipart/form-data" 
+  >
+    
+    <% if (editingProduct) { %>
+      <input type="hidden" id="productId" name="product_id"
+             value="<%= editingProduct.product_id %>">
+    <% } %>
+
+    <div class="form-group">
+      <label for="productName">Name</label>
+      <input
+        type="text"
+        id="productName"
+        placeholder="Example: Paracetamol 500mg"
+        required
+        name="name"
+        value="<%= editingProduct ? editingProduct.name : '' %>"
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="productCategory">Category</label>
+<select id="productCategory" name="category_id" required>
+  <option value="">Select category</option>
+
+  <% if (categories && categories.length > 0) { %>
+    <% for (let c of categories) { %>
+
+      <option value="<%= c.category_id %>"
+        <% if (editingProduct && editingProduct.category_id === c.category_id) { %>
+          selected
+        <% } %>
+      >
+        <%= c.name %>
+      </option>
+
+    <% } %>
+  <% } %>
+</select>
+
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="productPrice">Price ($)</label>
+        <input
+          type="number"
+          id="productPrice"
+          step="0.01"
+          min="0"
+          required
+          name="price"
+          value="<%= editingProduct ? editingProduct.price : '' %>"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="productStock">Stock</label>
+        <input
+          type="number"
+          id="productStock"
+          min="0"
+          required
+          name="stock"
+          value="<%= editingProduct ? editingProduct.stock : '' %>"
+        >
+      </div>
+    </div>
+
+    <div class="form-group checkbox-group">
+      <label>
+        <input
+          type="checkbox"
+          id="productRx"
+          name="requires_prescription"
+          value="1"
+          <%= editingProduct && Number(editingProduct.requires_prescription) === 1 ? "checked" : "" %>
+        >
+        Requires prescription
+      </label>
+    </div>
+
+    <div class="form-group">
+    <label for="productImage">Product Image</label>
+    <input
+      type="file"
+      id="productImage"
+      name="image"              
+      accept="image/png, image/jpeg">
+       <% if (editingProduct && editingProduct.image_url) { %>
+    <p style="margin-top:8px;">Current image:</p>
+    <img src="/<%= editingProduct.image_url %>" alt="<%= editingProduct.name %>" style="width:80px; height:auto;">
+  <% } %>
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="productDescription">Description</label>
+      <textarea
+        id="productDescription"
+        rows="3"
+        placeholder="Short description of the product"
+        name="description"
+      ><%= editingProduct ? (editingProduct.description || '') : '' %></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-main">
+        <%= editingProduct ? "Update Product" : "Save Product" %>
+      </button>
+
+      <a href="/admins/admin-products" class="btn-secondary">
+        Clear
+      </a>
+    </div>
+  </form>
+</div>
+
+
+      </section>
+    </main>
+  </div>
+  
+
+</body>
+</html>

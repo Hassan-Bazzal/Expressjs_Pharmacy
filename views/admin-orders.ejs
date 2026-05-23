@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Manage Orders - GreenLife Pharmacy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  
+  <link rel="stylesheet" href="/main.css" />
+  
+  <link rel="stylesheet" href="/admin-orders.css" />
+</head>
+<body>
+
+  <div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <%- include('includes/admin-sidebar.ejs') %>
+
+    <!-- MAIN AREA -->
+    <main class="admin-main">
+
+      <!-- TOP BAR -->
+      <header class="admin-topbar">
+        <div>
+          <h1>Manage Orders</h1>
+          <p>View and update customer orders.</p>
+        </div>
+        <div class="admin-topbar-user">
+          <span class="admin-user-name">Admin</span>
+        </div>
+      </header>
+
+      <% if (errorMessage) { %>
+        <p style="color:red; margin: 0 0 10px 10px;"><%= errorMessage %></p>
+      <% } %>
+
+      <!-- LAYOUT: LIST + DETAILS -->
+      <section class="orders-layout">
+
+        <!-- LEFT: ORDER LIST -->
+        <div class="panel orders-list-panel">
+          <div class="panel-header">
+            <h2>Orders</h2>
+
+            <!-- server-side filter/search -->
+            <form class="filter-row" action="/admins/admin-orders" method="get">
+              <select id="statusFilter" name="status">
+                <option value="All" <%= activeStatus === "All" ? "selected" : "" %>>All statuses</option>
+                <option value="Pending" <%= activeStatus === "Pending" ? "selected" : "" %>>Pending</option>
+                <option value="Approved" <%= activeStatus === "Approved" ? "selected" : "" %>>Approved</option>
+                <option value="Completed" <%= activeStatus === "Completed" ? "selected" : "" %>>Completed</option>
+                <option value="Cancelled" <%= activeStatus === "Cancelled" ? "selected" : "" %>>Cancelled</option>
+              </select>
+              <input
+                type="text"
+                id="orderSearch"
+                class="search-input"
+                name="customer"
+                placeholder="Search by customer..."
+                value="<%= customerSearch || '' %>"
+              >
+              <button type="submit" class="btn-small">Filter</button>
+            </form>
+          </div>
+
+          <table class="admin-table" id="ordersTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Total ($)</th>
+                <th>Status</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (!orders || orders.length === 0) { %>
+                <tr>
+                  <td colspan="6" class="empty-row">No orders found.</td>
+                </tr>
+              <% } else { %>
+                <% for (let o of orders) { %>
+                  <% 
+                    let badgeClass = "badge";
+                    if (o.status === "Pending")      badgeClass += " badge-pending";
+                    if (o.status === "Approved")     badgeClass += " badge-approved";
+                    if (o.status === "Preparing")    badgeClass += " badge-approved";
+                    if (o.status === "OutForDelivery") badgeClass += " badge-approved";
+                    if (o.status === "Completed")    badgeClass += " badge-completed";
+                    if (o.status === "Cancelled")    badgeClass += " badge-cancelled";
+
+                    let rowClass = "";
+                    if (selectedOrderId && selectedOrderId == o.order_id) {
+                      rowClass = "active-row"; // optional highlight with CSS
+                    }
+                  %>
+                  <tr class="<%= rowClass %>">
+                    <td><%= o.order_id %></td>
+                    <td><%= o.customer_name %></td>
+                    <td><%= o.order_date %></td>
+                    <td><%= o.total_price %></td>
+                    <td><span class="<%= badgeClass %>"><%= o.status %></span></td>
+                    <td>
+                      <a
+                        href="/admins/admin-orders?orderId=<%= o.order_id %>&status=<%= activeStatus %>&customer=<%= customerSearch || '' %>"
+                        class="btn-small view-btn"
+                      >
+                        View
+                      </a>
+                    </td>
+                  </tr>
+                <% } %>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- RIGHT: ORDER DETAILS -->
+        <div class="panel order-details-panel">
+          <div class="panel-header">
+            <h2>Order Details</h2>
+          </div>
+
+          <div class="order-details">
+            <% if (!selectedOrder) { %>
+              <p class="details-note">Select an order from the left to view its details.</p>
+            <% } else { %>
+
+              <% 
+                let detailBadgeClass = "badge";
+                if (selectedOrder.status === "Pending")      detailBadgeClass += " badge-pending";
+                if (selectedOrder.status === "Approved")     detailBadgeClass += " badge-approved";
+                if (selectedOrder.status === "Preparing")    detailBadgeClass += " badge-approved";
+                if (selectedOrder.status === "OutForDelivery") detailBadgeClass += " badge-approved";
+                if (selectedOrder.status === "Completed")    detailBadgeClass += " badge-completed";
+                if (selectedOrder.status === "Cancelled")    detailBadgeClass += " badge-cancelled";
+              %>
+
+              <div class="details-section">
+                <h3>Order Info</h3>
+                <p><strong>Order #:</strong> <span id="detailOrderId"><%= selectedOrder.order_id %></span></p>
+                <p><strong>Date:</strong> <span id="detailDate"><%= selectedOrder.order_date %></span></p>
+                <p><strong>Status:</strong>
+                  <span id="detailStatusBadge" class="<%= detailBadgeClass %>">
+                    <%= selectedOrder.status %>
+                  </span>
+                </p>
+                <p><strong>Payment:</strong> <span id="detailPayment"><%= selectedOrder.payment_method %></span></p>
+                <p><strong>Total:</strong> $<span id="detailTotal"><%= selectedOrder.total_price %></span></p>
+              </div>
+
+              <div class="details-section">
+                <h3>Customer</h3>
+                <p><strong>Name:</strong> <span id="detailCustomer"><%= selectedOrder.full_name %></span></p>
+                <p><strong>Email:</strong> <span id="detailEmail"><%= selectedOrder.email %></span></p>
+                <p><strong>Phone:</strong> <span id="detailPhone"><%= selectedOrder.phone %></span></p>
+              </div>
+
+              <div class="details-section">
+                <h3>Shipping Address</h3>
+                <p><strong>City:</strong> <span id="detailCity"><%= selectedOrder.city %></span></p>
+                <p><strong>Area:</strong> <span id="detailArea"><%= selectedOrder.area %></span></p>
+                <p><strong>Address:</strong> <span id="detailAddress"><%= selectedOrder.address %></span></p>
+              </div>
+
+              <div class="details-section">
+                <h3>Notes</h3>
+                <p id="detailNotes"><%= selectedOrder.notes || "No notes." %></p>
+              </div>
+
+              <div class="details-section">
+  <h3>Update Status</h3>
+
+  <% if (selectedOrder) { %>
+    <form
+      method="POST"
+      action="/admins/admin-orders/<%= selectedOrder.order_id %>/update-status"
+    >
+      <select name="status" id="statusSelect">
+        <option value="Pending"   <%= selectedOrder.status === "Pending" ? "selected" : "" %>>Pending</option>
+        <option value="Approved"  <%= selectedOrder.status === "Approved" ? "selected" : "" %>>Approved</option>
+        <option value="Completed" <%= selectedOrder.status === "Completed" ? "selected" : "" %>>Completed</option>
+        <option value="Cancelled" <%= selectedOrder.status === "Cancelled" ? "selected" : "" %>>Cancelled</option>
+      </select>
+
+      <button type="submit" class="btn-main">
+        Save Status
+      </button>
+    </form>
+  <% } else { %>
+    <p>Select an order to update its status.</p>
+  <% } %>
+</div>
+
+
+            <% } %>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

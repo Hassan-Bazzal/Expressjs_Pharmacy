@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>403 - Forbidden</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+
+  <link rel="stylesheet" href="/main.css" />
+ 
+  <link rel="stylesheet" href="/404.css" />
+</head>
+<body>
+
+  
+<%- include('includes/navigation.ejs') %>
+
+  <!-- MAIN 404 CONTENT -->
+  <main class="not-found container">
+    <div class="not-found-card">
+      <h1>403</h1>
+      <h2>Forbidden</h2>
+      <p>
+        You do not have permission to access this page.
+        Please contact the administrator if you believe this is an error.
+      </p>
+
+      <button class="btn-home" onclick="location.href='/shops/index'">
+        ⬅ Back to Home
+      </button>
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    © 2025 GreenLife Pharmacy – All Rights Reserved.
+  </footer>
+
+</body>
+</html>

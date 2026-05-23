@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard - GreenLife Pharmacy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/main.css" />
+  <link rel="stylesheet" href="/admin-dashboard.css" />
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- SIDEBAR -->
+    <%- include('includes/admin-sidebar.ejs') %>
+
+    <!-- MAIN AREA -->
+    <main class="admin-main">
+
+      <!-- TOP BAR -->
+      <header class="admin-topbar">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Overview of pharmacy activity.</p>
+        </div>
+        <div class="admin-topbar-user">
+          <span class="admin-user-name">Admin</span>
+        </div>
+      </header>
+
+      <!-- STATS CARDS -->
+      <section class="admin-stats">
+        <div class="stat-card">
+          <p class="stat-label">Total Orders</p>
+          <p class="stat-value"><%= totalOrders %></p>
+          <p class="stat-sub">All time</p>
+        </div>
+
+        <div class="stat-card">
+          <p class="stat-label">Pending Orders</p>
+          <p class="stat-value"><%= pendingOrders %></p>
+          <p class="stat-sub">Waiting for approval</p>
+        </div>
+
+        <div class="stat-card">
+          <p class="stat-label">Registered Users</p>
+          <p class="stat-value"><%= registeredUsers %></p>
+          <p class="stat-sub">Active customers</p>
+        </div>
+
+        <div class="stat-card">
+          <p class="stat-label">Low Stock Products</p>
+          <p class="stat-value"><%= lowStockCount %></p>
+          <p class="stat-sub">Need restocking</p>
+        </div>
+      </section>
+
+      <!-- TWO COLUMNS: RECENT ORDERS + LOW STOCK -->
+      <section class="admin-panels">
+
+        <!-- Recent Orders -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Recent Orders</h2>
+            <a href="/admins/admin-orders">View all</a>
+          </div>
+
+          <table class="admin-table">
+            <thead>
+            <tr>
+              <th>Order #</th>
+              <th>User</th>
+              <th>Date</th>
+              <th>Total ($)</th>
+              <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <% if (!recentOrders || recentOrders.length === 0) { %>
+              <tr>
+                <td colspan="5" class="empty-row">No recent orders.</td>
+              </tr>
+            <% } else { %>
+              <% for (let order of recentOrders) { %>
+                <% let orderBadgeClass = "badge"; %>
+                <% if (order.status === "Pending") { orderBadgeClass += " badge-pending"; } %>
+                <% if (order.status === "Approved") { orderBadgeClass += " badge-approved"; } %>
+                <% if (order.status === "Completed") { orderBadgeClass += " badge-completed"; } %>
+                <% if (order.status === "Cancelled") { orderBadgeClass += " badge-cancelled"; } %>
+                <% if (order.status === "Preparing") { orderBadgeClass += " badge-preparing"; } %>
+                <% if (order.status === "OutForDelivery") { orderBadgeClass += " badge-outfordelivery"; } %>
+
+                <tr>
+                  <td><%= order.order_id %></td>
+                  <td><%= order.user_name %></td>
+                  <td><%= order.order_date %></td>
+                  <td><%= order.total_price %></td>
+                  <td>
+                    <span class="<%= orderBadgeClass %>"><%= order.status %></span>
+                  </td>
+                </tr>
+              <% } %>
+            <% } %>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Low Stock Products -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Low Stock Products</h2>
+            <a href="/admins/admin-products">Manage products</a>
+          </div>
+
+          <table class="admin-table">
+            <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Stock</th>
+              <th>Requires Rx</th>
+            </tr>
+            </thead>
+            <tbody>
+            <% if (!lowStockProducts || lowStockProducts.length === 0) { %>
+              <tr>
+                <td colspan="4" class="empty-row">No low stock products.</td>
+              </tr>
+            <% } else { %>
+              <% for (let p of lowStockProducts) { %>
+                <tr>
+                  <td><%= p.product_name %></td>
+                  <td><%= p.category %></td>
+                  <td><%= p.stock %></td>
+                  <td><%= Number(p.requires_prescription) === 1 ? "Yes" : "No" %></td>
+                </tr>
+              <% } %>
+            <% } %>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      
+      <section class="admin-panels">
+        <div class="panel full-width">
+          <div class="panel-header">
+            <h2>Latest Prescriptions</h2>
+            <a href="/admins/admin-prescriptions">Review all</a>
+          </div>
+
+          <table class="admin-table">
+            <thead>
+            <tr>
+              <th>ID</th>
+              <th>User</th>
+              <th>Uploaded</th>
+              <th>Status</th>
+              <th>Notes</th>
+            </tr>
+            </thead>
+            <tbody>
+            <% if (!latestPrescriptions || latestPrescriptions.length === 0) { %>
+              <tr>
+                <td colspan="5" class="empty-row">No prescriptions found.</td>
+              </tr>
+            <% } else { %>
+              <% for (let pr of latestPrescriptions) { %>
+                <% let prBadgeClass = "badge"; %>
+                <% if (pr.status === "Pending") { prBadgeClass += " badge-pending"; } %>
+                <% if (pr.status === "Approved") { prBadgeClass += " badge-approved"; } %>
+                <% if (pr.status === "Rejected") { prBadgeClass += " badge-rejected"; } %>
+
+                <tr>
+                  <td><%= pr.id %></td>
+                  <td><%= pr.user_name %></td>
+                  <td><%= pr.uploaded_at %></td>
+                  <td>
+                    <span class="<%= prBadgeClass %>"><%= pr.status %></span>
+                  </td>
+                  <td><%= pr.related_medicine || "-" %></td>
+                </tr>
+              <% } %>
+            <% } %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

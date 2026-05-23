@@ -1,0 +1,302 @@
+
+ :root {
+      --primary: #16a34a;
+      --primary-dark: #0f7a37;
+      --accent: #22c55e;
+      --bg: #f6fdf8;
+      --text: #093018;
+      --muted: #657c6f;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* NAVBAR (same style as about/home) */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(245, 253, 247, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 1px 0 rgba(15, 118, 110, 0.06);
+      margin-bottom: 15px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-pill {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(16, 163, 74, 0.25);
+    }
+
+    .brand-text span:first-child {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .brand-text span:last-child {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary-dark);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-actions button {
+      padding: 6px 14px;
+      border-radius: 25px;
+      border: 1px solid var(--primary);
+      background: white;
+      color: var(--primary-dark);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .nav-actions .btn-solid {
+      background: var(--primary);
+      color: white;
+      border: none;
+    }
+
+    .nav-actions button:hover {
+      opacity: 0.9;
+    }
+
+    /* PAGE HEADING / BREADCRUMB */
+
+    .breadcrumb {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+      margin-bottom: 5px;
+    }
+
+    .breadcrumb a {
+      color: var(--primary-dark);
+    }
+
+    .breadcrumb span {
+      color: var(--muted);
+    }
+
+    /* PRODUCT DETAILS LAYOUT */
+
+    .product-wrapper {
+      margin: 15px 0 30px;
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1.1fr 1.6fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 800px) {
+      .product-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* LEFT SIDE: IMAGE */
+
+    .product-image-box {
+      border-radius: 12px;
+      border: 1px solid #ddeee1;
+      overflow: hidden;
+      background: #f0f9f2;
+    }
+
+    .product-image-box img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* RIGHT SIDE: INFO */
+
+    .product-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--primary-dark);
+    }
+
+    .product-category {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .product-description {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .info-row {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .info-row span {
+      font-weight: 500;
+      color: var(--primary-dark);
+    }
+
+    .price-box {
+      margin: 12px 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .price-box small {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-left: 4px;
+    }
+
+    .stock-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #e7f7ea;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .actions-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .actions-row button {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-add-cart {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-add-cart:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-back {
+      background: #e5f4e9;
+      color: var(--primary-dark);
+    }
+
+    /* PRESCRIPTION SECTION (ONLY FOR RX PRODUCTS) */
+
+    .prescription-box {
+      margin-top: 15px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fff7e5;
+      border: 1px solid #facc6b;
+      font-size: 0.85rem;
+      color: #8a4b0a;
+    }
+
+    .prescription-box h3 {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .prescription-box label {
+      display: block;
+      margin-top: 6px;
+      margin-bottom: 4px;
+      color: #6b4a13;
+      font-weight: 500;
+    }
+
+    .prescription-box input[type="file"] {
+      font-size: 0.8rem;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background-color: var(--primary-dark);
+      color: white;
+      text-align: center;
+      padding: 10px 0;
+      font-size: 0.8rem;
+      margin-top: 30px;
+    }
+

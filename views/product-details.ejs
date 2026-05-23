@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= product.name %> - GreenLife Pharmacy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/product-details.css" />
+  <link rel="stylesheet" href="/main.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <%- include('includes/navigation.ejs') %>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="/shops/index">Home</a> &gt;
+      <a href="/shops/shop">Shop</a> &gt;
+      <span><%= product.name %></span>
+    </div>
+
+    <!-- PRODUCT DETAILS CARD -->
+    <section class="product-wrapper">
+
+      <!-- LEFT: IMAGE -->
+      <div class="product-image-box">
+        <img src="/<%= product.image_url || 'images/placeholder.jpg' %>"
+             alt="<%= product.name %>">
+      </div>
+
+      <!-- RIGHT: INFO -->
+      <div>
+        <h1 class="product-title"><%= product.name %></h1>
+        <div class="product-category">
+          Category: <%= product.category_name || 'N/A' %>
+        </div>
+
+        <p class="product-description">
+          <%= product.description || 'No description available.' %>
+        </p>
+
+        <div class="info-row">
+          <span>Product ID:</span> <%= product.product_id %>
+        </div>
+
+        <div class="stock-label">
+          <%= product.stock > 0 ? 'In stock' : 'Out of stock' %>
+        </div>
+
+        <div class="price-box">
+          $<%= product.price %> <small>per item</small>
+        </div>
+
+        <!-- PRESCRIPTION SECTION -->
+        <% if (product.requires_prescription == 1) { %>
+          <div class="prescription-box">
+            <h3>This medicine requires a valid prescription.</h3>
+            <p>
+              Please upload a clear photo or PDF of your prescription.
+              Our pharmacist will review it before delivery.
+            </p>
+
+
+          </div>
+        <% } %>
+
+        <!-- BUTTONS -->
+        <div class="actions-row">
+
+          <% if (isAuthenticated) { %>
+            <form action="/carts/add" method="POST"
+                  onsubmit="return confirmAddToCart('<%= product.name %>');">
+              <input type="hidden" name="productId" value="<%= product.product_id %>">
+              <button class="btn-add-cart" type="submit">
+                Add to Cart
+              </button>
+            </form>
+          <% } %>
+
+          <button class="btn-back" type="button"
+                  onclick="location.href='/shops/shop'">
+            Back to Shop
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 GreenLife Pharmacy – All Rights Reserved.
+  </footer>
+
+  <!-- CONFIRM SCRIPT -->
+  <script>
+    function confirmAddToCart(productName) {
+      return confirm("Are you sure you want to add " + productName + " to your cart?");
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,411 @@
+/* ✅ SHOP PAGE ONLY – no body/container/nav reset here */
+
+/* You can keep these variables – they match your main palette */
+:root {
+  --primary: #16a34a;
+  --primary-dark: #0f7a37;
+  --primary-light: #4ade80;
+  --accent: #22c55e;
+  --accent-soft: #dcfce7;
+  --bg: #f6fdf8;
+  --text: #093018;
+  --muted: #657c6f;
+  --border: #d1e7d9;
+  --white: #ffffff;
+  --shadow-soft: 0 8px 20px rgba(22, 163, 74, 0.15);
+  --shadow-subtle: 0 8px 18px rgba(15, 23, 42, 0.05);
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --transition: 0.25s ease;
+}
+
+/* ---------- PAGE TITLE / HEADER STRIP ---------- */
+
+.page-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  /* make gap under navbar smaller */
+  margin-top: 8px;
+  padding: 10px 0 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  margin-bottom: 10px;
+}
+
+.page-title-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.page-title h1 {
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.page-title p {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.page-title-pill {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(22, 163, 74, 0.08);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--primary-dark);
+  border: 1px solid rgba(22, 163, 74, 0.25);
+}
+
+/* ---------- FILTER BAR ---------- */
+
+.filter-bar {
+  margin: 8px 0 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 0.85rem 1rem;
+  background: linear-gradient(135deg, #e0fbe9, #ecfdf3);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: var(--shadow-subtle);
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-bar label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.filter-bar input,
+.filter-bar select {
+  padding: 0.45rem 0.7rem;
+  min-width: 160px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--white);
+  font-size: 0.85rem;
+  color: var(--text);
+  outline: none;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background-color var(--transition),
+    transform var(--transition);
+}
+
+.filter-bar input::placeholder {
+  color: rgba(100, 116, 139, 0.7);
+}
+
+.filter-bar input:focus,
+.filter-bar select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.18);
+  background-color: #f9fff9;
+  transform: translateY(-1px);
+}
+
+.filter-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.filter-bar button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition:
+    background-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.filter-bar button.primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #ffffff;
+  box-shadow: 0 10px 22px rgba(22, 163, 74, 0.28);
+}
+
+.filter-bar button.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(22, 163, 74, 0.32);
+}
+
+.filter-bar button.secondary {
+  background-color: var(--accent-soft);
+  color: var(--primary-dark);
+}
+
+.filter-bar button.secondary:hover {
+  background-color: #bbf7d0;
+}
+
+/* ---------- PRODUCTS SECTION HEADER ---------- */
+
+.products-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.products-section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.products-section-count {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ---------- PRODUCTS GRID ---------- */
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+@media (max-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-actions {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .page-title {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .products-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filter-bar {
+    padding: 0.85rem 0.8rem;
+  }
+}
+
+/* ---------- PRODUCT CARD ---------- */
+
+.product-card {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  padding: 0.7rem 0.75rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: var(--shadow-subtle);
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+.product-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top left,
+    rgba(34, 197, 94, 0.16),
+    transparent 60%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+
+.product-card:hover {
+  transform: translateY(-6px) translateZ(0);
+  box-shadow: var(--shadow-soft);
+  border-color: rgba(34, 197, 94, 0.45);
+  background-color: #f9fffb;
+}
+
+.product-card:hover::before {
+  opacity: 0.85;
+}
+
+/* IMAGE */
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 0.55rem;
+  position: relative;
+  background: linear-gradient(135deg, #bbf7d0, #dcfce7);
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.01);
+  transition: transform 0.35s ease;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.06);
+}
+
+/* BADGES */
+
+.prescription-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #92400e;
+  background: linear-gradient(135deg, #fef3c7, #fffbeb);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.4rem;
+  border: 1px solid rgba(234, 179, 8, 0.35);
+}
+
+.prescription-label::before {
+  content: "Rx";
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+/* TEXT */
+
+.product-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+  color: var(--text);
+}
+
+.product-category {
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+
+.product-info {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+/* META PILLS (optional) */
+
+.product-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.product-meta-pill {
+  font-size: 0.72rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background-color: rgba(148, 163, 184, 0.12);
+  color: #475569;
+}
+
+/* FOOTER (PRICE + BUTTON) */
+
+.product-footer {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.price {
+  color: var(--primary-dark);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.price span {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.add-btn {
+  padding: 0.45rem 0.85rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    background-position 0.35s ease;
+  background-size: 140% 140%;
+}
+
+.add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(22, 163, 74, 0.42);
+  background-position: 100% 0;
+}
+
+.add-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.4);
+}

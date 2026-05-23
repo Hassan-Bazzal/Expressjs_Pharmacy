@@ -1,0 +1,290 @@
+:root {
+  --primary: #16a34a;
+  --primary-dark: #0f7a37;
+  --accent: #22c55e;
+  --bg: #f6fdf8;
+  --text: #093018;
+  --muted: #657c6f;
+  --white: #ffffff;
+  --border-soft: #e2f2e6;
+}
+
+/* basic page setup, if not already global */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Poppins", sans-serif;
+}
+
+/* main layout: sidebar + content */
+.admin-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+
+@media (max-width: 900px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+}
+
+/* SIDEBAR */
+
+.admin-sidebar {
+  background: #062b16;
+  color: #e5f7ea;
+  padding: 14px 12px;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.admin-logo-pill {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.admin-brand-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.admin-brand-sub {
+  font-size: 0.75rem;
+  color: #a2cbb0;
+}
+
+.admin-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.admin-menu a {
+  font-size: 0.9rem;
+  color: #cbe9d5;
+  text-decoration: none;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+.admin-menu a:hover {
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.admin-menu a.active {
+  background: rgba(34, 197, 94, 0.18);
+  color: var(--white);
+}
+
+/* MAIN AREA */
+
+.admin-main {
+  padding: 14px 16px 20px;
+}
+
+/* TOPBAR */
+
+.admin-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.admin-topbar h1 {
+  font-size: 1.5rem;
+  color: var(--primary-dark);
+  margin-bottom: 2px;
+}
+
+.admin-topbar p {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.admin-topbar-user {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.admin-user-name {
+  font-weight: 500;
+}
+
+/* STATS CARDS */
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 900px) {
+  .admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stat-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 10px 10px 12px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  border: 1px solid var(--border-soft);
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+.stat-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* PANELS */
+
+.admin-panels {
+  display: grid;
+  grid-template-columns: 2fr 1.4fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.admin-panels .full-width {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  .admin-panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 12px 11px 12px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  border: 1px solid var(--border-soft);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.panel-header h2 {
+  font-size: 1rem;
+  color: var(--primary-dark);
+}
+
+.panel-header a {
+  font-size: 0.8rem;
+  color: var(--primary-dark);
+  text-decoration: none;
+}
+
+.panel-header a:hover {
+  text-decoration: underline;
+}
+
+/* TABLES */
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.admin-table thead {
+  background: #ecf8ef;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 7px 6px;
+  text-align: left;
+}
+
+.admin-table th {
+  font-weight: 600;
+  color: #43564a;
+  border-bottom: 1px solid #d7e7db;
+}
+
+.admin-table tbody tr {
+  border-bottom: 1px solid #edf4ef;
+}
+
+/* BADGES (status) */
+
+.badge {
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.badge-pending {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.badge-approved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-completed {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.badge-cancelled {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.badge-rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+}

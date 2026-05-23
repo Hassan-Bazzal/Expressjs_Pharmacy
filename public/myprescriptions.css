@@ -1,0 +1,167 @@
+:root {
+  --primary: #16a34a;
+  --primary-dark: #0f7a37;
+  --accent: #22c55e;
+  --bg: #f6fdf8;
+  --text: #093018;
+  --muted: #657c6f;
+  --white: #ffffff;
+}
+
+/* if already global in main.css you can remove these */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Poppins", sans-serif;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* MY PRESCRIPTIONS PAGE */
+
+.presclist-main {
+  padding: 18px 0 35px;
+  min-height: calc(100vh - 140px);
+}
+
+.presclist-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  gap: 10px;
+}
+
+.presclist-header h1 {
+  font-size: 1.6rem;
+  color: var(--primary-dark);
+  margin-bottom: 4px;
+}
+
+.presclist-header p {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.presclist-upload-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: none;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.presclist-upload-btn:hover {
+  background: var(--primary-dark);
+}
+
+@media (max-width: 600px) {
+  .presclist-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* LIST */
+
+.presclist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.presclist-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 12px 12px 10px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  border: 1px solid #e2f2e6;
+}
+
+.presclist-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.presclist-id {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.presclist-date {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* STATUS BADGES */
+
+.presc-status {
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.status-pending {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.status-approved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.presclist-body {
+  font-size: 0.85rem;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.presclist-medicine {
+  margin-bottom: 2px;
+}
+
+.presclist-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.presclist-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.presclist-link {
+  font-size: 0.8rem;
+  color: var(--primary-dark);
+  font-weight: 500;
+}
+
+.presclist-link:hover {
+  text-decoration: underline;
+}
+
+/* FOOTER */
+
+.page-footer {
+  background-color: var(--primary-dark);
+  color: white;
+  text-align: center;
+  padding: 10px 0;
+  font-size: 0.8rem;
+  margin-top: 10px;
+}

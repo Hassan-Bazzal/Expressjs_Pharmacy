@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pharmacy Shop - Products</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/shop.css" />
+  <link rel="stylesheet" href="/main.css" />
+</head>
+<body>
+
+  <%- include('includes/navigation.ejs') %>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <!-- TITLE -->
+    <div class="page-title">
+      <h1>Products</h1>
+      <p>Browse medicines and health products.</p>
+    </div>
+
+    <% if (typeof errorMessage !== "undefined" && errorMessage) { %>
+      <p style="color:red; margin-bottom:10px;"><%= errorMessage %></p>
+    <% } %>
+
+    <!-- FILTERS (GET form) -->
+<form class="filter-bar" method="get" action="/shops/shop">
+  <div>
+    <label for="search">Search:</label>
+    <input
+      type="text"
+      id="search"
+      name="search"
+      placeholder="Paracetamol, Vitamin C..."
+      value="<%= search %>"
+    />
+  </div>
+
+  <div>
+    <label for="category">Category:</label>
+    <select id="category" name="category">
+      <option value="">All</option>
+
+      <% for (let i = 0; i < categories.length; i++) { %>
+        <option value="<%= categories[i].category_id %>"
+          <% if (categories[i].category_id == selectedCategory) { %> selected <% } %>>
+          <%= categories[i].name %>
+        </option>
+      <% } %>
+
+    </select>
+  </div>
+
+  <button type="submit">Apply</button>
+</form>
+
+
+    <!-- PRODUCTS GRID -->
+    <section class="products-grid">
+      <% if (!products || products.length === 0) { %>
+        <p style="padding: 20px;">No products found for this filter.</p>
+      <% } else { %>
+        <% for (let p of products) { %>
+          <article class="product-card">
+            <div class="product-image">
+              <img
+                src="/<%= p.image_url || 'images/placeholder.jpg' %>"
+                alt="<%= p.name %>"
+              >
+            </div>
+
+            <div class="product-name"><%= p.name %></div>
+            <div class="product-category"><%= (p.category_name || '').toUpperCase() %></div>
+
+            <div class="product-info">
+              <%= p.description || '' %>
+            </div>
+
+            <% if (p.requires_prescription && Number(p.requires_prescription) === 1) { %>
+              <div class="prescription-label">Prescription required</div>
+            <% } %>
+
+            <div class="product-footer">
+              <div class="price">
+                $<%= Number(p.price || 0).toFixed(2) %>
+              </div>
+ <a href="/shops/product/<%= p.product_id %>"
+       class="add-btn"
+       style="background:#3d08e9; text-decoration:none; text-align:center;">
+      View
+    </a>
+             <%if(isAuthenticated) { %>
+              <form action="/carts/add" method="POST"
+      onsubmit="return confirmAddToCart('<%= p.name %>');">
+  <input type="hidden" name="productId" value="<%= p.product_id %>">
+  <button type="submit" class="add-btn">Add to Cart</button>
+</form>
+<% } %>
+
+            </div>
+          </article>
+        <% } %>
+      <% } %>
+    </section>
+  </main>
+
+  <script>
+    function confirmAddToCart(productName) {
+      return confirm("Are you sure you want to add " + productName + " to your cart?");
+    }
+  </script>
+
+</body>
+</html>

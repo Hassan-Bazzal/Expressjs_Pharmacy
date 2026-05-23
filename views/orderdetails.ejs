@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Order Details - GreenLife Pharmacy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" />
+  <link rel="stylesheet" href="/main.css" />
+  <link rel="stylesheet" href="/orderdetails.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <%- include('includes/navigation.ejs') %>
+
+  <!-- MAIN CONTENT -->
+  <main class="order-main container">
+
+    <% if (typeof errorMessage !== "undefined" && errorMessage) { %>
+      <p style="color:red; margin-bottom:10px;"><%= errorMessage %></p>
+    <% } %>
+
+    <% if (!order) { %>
+      <h1>Order not found</h1>
+      <p><a href="/orders/myorders">← Back to My Orders</a></p>
+    <% } else { %>
+
+      <!-- BREADCRUMB -->
+      <div class="order-breadcrumb">
+        <a href="/shops/index">Home</a> &gt;
+        <a href="/orders/myorders">My Orders</a> &gt;
+        <span>Order #<%= order.order_id %></span>
+      </div>
+
+      <!-- STATUS CLASS -->
+      <%
+        let statusClass = "status-pending";
+        if (order.status === "Approved") {
+          statusClass = "status-approved";
+        } else if (order.status === "Completed") {
+          statusClass = "status-completed";
+        } else if (order.status === "Cancelled") {
+          statusClass = "status-cancelled";
+        }
+      %>
+
+      <!-- HEADER -->
+      <div class="order-header-box">
+        <div>
+          <h1>Order #<%= order.order_id %></h1>
+          <p>
+            Placed on:
+            <%= order.formatted_date || order.order_date %>
+          </p>
+        </div>
+        <span class="order-status-badge <%= statusClass %>">
+          <%= order.status %>
+        </span>
+      </div>
+
+      <div class="order-layout">
+        <!-- LEFT: ORDER ITEMS -->
+        <section class="order-items-box">
+          <h2>Items</h2>
+
+          <% if (!items || items.length === 0) { %>
+            <p>No items found for this order.</p>
+          <% } else { %>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Qty</th>
+                  <th>Price ($)</th>
+                  <th>Subtotal ($)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% 
+                  let itemsTotal = 0;
+                  for (let i = 0; i < items.length; i++) { 
+                    itemsTotal = itemsTotal + Number(items[i].subtotal);
+                %>
+                  <tr>
+                    <td><%= items[i].name %></td>
+                    <td><%= items[i].quantity %></td>
+                    <td><%= items[i].unit_price %></td>
+                    <td><%= items[i].subtotal %></td>
+                  </tr>
+                <% } %>
+              </tbody>
+            </table>
+
+            <%
+              // fixed delivery cost
+              let deliveryCost = 3;
+              let orderTotal = itemsTotal + deliveryCost;
+            %>
+
+            <div class="order-totals">
+              <div class="row">
+                <span>Items total</span>
+                <span>$<%= itemsTotal %></span>
+              </div>
+
+              <div class="row">
+                <span>Delivery</span>
+                <span>$<%= deliveryCost %></span>
+              </div>
+
+              <div class="row total">
+                <span>Total</span>
+                <span>$<%= orderTotal %></span>
+              </div>
+            </div>
+
+          <% } %>
+        </section>
+
+        <!-- RIGHT: ORDER INFO -->
+        <aside class="order-info-box">
+          <h2>Shipping & Payment</h2>
+
+          <div class="info-group">
+            <h3>Customer</h3>
+            <p><strong>Name:</strong> <%= order.full_name %></p>
+            <p><strong>Phone:</strong> <%= order.phone %></p>
+          </div>
+
+          <div class="info-group">
+            <h3>Address</h3>
+            <p>City: <%= order.city %></p>
+            <p>Area: <%= order.area %></p>
+            <p>Address: <%= order.address %></p>
+          </div>
+
+          <div class="info-group">
+            <h3>Payment</h3>
+            <p>
+              Payment method:
+              <% if (order.payment_method === "CashOnDelivery") { %>
+                Cash on Delivery
+              <% } else if (order.payment_method === "CardOnDelivery") { %>
+                Card on Delivery
+              <% } else { %>
+                <%= order.payment_method %>
+              <% } %>
+            </p>
+          </div>
+
+          <div class="info-group">
+            <h3>Notes</h3>
+            <p><%= order.notes || "No specific notes." %></p>
+          </div>
+
+          <button class="back-btn" type="button" onclick="location.href='/orders/myorders'">
+            ← Back to My Orders
+          </button>
+        </aside>
+      </div>
+
+    <% } %>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="page-footer">
+    © 2025 GreenLife Pharmacy – All Rights Reserved.
+  </footer>
+
+</body>
+</html>

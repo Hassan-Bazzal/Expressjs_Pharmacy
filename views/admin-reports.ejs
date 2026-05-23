@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reports & Statistics - GreenLife Pharmacy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  
+  <link rel="stylesheet" href="/main.css" />
+  
+  <link rel="stylesheet" href="/admin-reports.css" />
+</head>
+<body>
+
+  <div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <%- include('includes/admin-sidebar.ejs') %>
+
+    <!-- MAIN AREA -->
+    <main class="admin-main">
+
+      <!-- TOP BAR -->
+      <header class="admin-topbar">
+        <div>
+          <h1>Reports &amp; Statistics</h1>
+          <p>Overview of sales, orders, and product performance.</p>
+        </div>
+        <div class="admin-topbar-user">
+          <span class="admin-user-name">Admin</span>
+        </div>
+      </header>
+
+      <% if (errorMessage) { %>
+        <p style="color:red; margin:0 0 10px 10px;"><%= errorMessage %></p>
+      <% } %>
+
+      <!-- SUMMARY CARDS -->
+      <section class="report-stats">
+        <div class="stat-card">
+          <p class="stat-label">Total Sales</p>
+          <p class="stat-value">
+            $ <%= Number(totalSales || 0) %>
+          </p>
+          <p class="stat-sub"></p>
+        </div>
+
+        <div class="stat-card">
+          <p class="stat-label">Total Orders</p>
+          <p class="stat-value"><%= totalOrders || 0 %></p>
+          <p class="stat-sub">Confirmed orders</p>
+        </div>
+
+        <div class="stat-card">
+          <p class="stat-label">Average Order Value</p>
+          <p class="stat-value">
+            $ <%= Number(avgOrderValue || 0) %>
+          </p>
+          <p class="stat-sub">Sales ÷ Orders</p>
+        </div>
+
+      
+      </section>
+
+      <!-- TWO COLUMNS: MONTHLY SALES + TOP PRODUCTS -->
+      <section class="reports-panels">
+
+        <!-- Monthly Sales -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Monthly Sales</h2>
+            <span class="panel-subtitle">Sales per month ($)</span>
+          </div>
+
+          <div class="chart-legend">
+            <span class="legend-color"></span>
+            <span>Sales amount</span>
+          </div>
+
+          <div class="chart-bars">
+            <% 
+              // find max value for bar width scaling
+              let maxSales = 0;
+              if (monthlySales && monthlySales.length > 0) {
+                for (let m of monthlySales) {
+                  if (Number(m.totalSales) > maxSales) {
+                    maxSales = Number(m.totalSales);
+                  }
+                }
+              }
+            %>
+
+            <% if (!monthlySales || monthlySales.length === 0) { %>
+              <p class="empty-row" style="padding: 10px;">No monthly sales data.</p>
+            <% } else { %>
+              <% for (let m of monthlySales) { %>
+                <% 
+                  const value = Number(m.totalSales) || 0;
+                  let widthPercent = 0;
+                  if (maxSales > 0) {
+                    widthPercent = Math.round((value / maxSales) * 100);
+                  }
+                %>
+                <div class="chart-row">
+                  <span class="chart-label"><%= m.month_label %></span>
+                  <div class="chart-bar-track">
+                    <div class="chart-bar" style="width: 70%;"></div>
+                  </div>
+                  <span class="chart-value">
+                    $<%= value %>
+                  </span>
+                </div>
+              <% } %>
+            <% } %>
+          </div>
+        </div>
+
+        <!-- Top Products -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Top Selling Products</h2>
+            <span class="panel-subtitle">By quantity sold</span>
+          </div>
+
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Units Sold</th>
+                <th>Total Revenue ($)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (!topProducts || topProducts.length === 0) { %>
+                <tr>
+                  <td colspan="4" class="empty-row">No product sales data.</td>
+                </tr>
+              <% } else { %>
+                <% for (let p of topProducts) { %>
+                  <tr>
+                    <td><%= p.product_name %></td>
+                    <td><%= p.category_name %></td>
+                    <td><%= p.units_sold %></td>
+                    <td><%= Number(p.total_revenue || 0) %></td>
+                  </tr>
+                <% } %>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- BOTTOM: SALES BY STATUS / CATEGORY -->
+      <section class="reports-panels full-width">
+
+        <!-- Orders by Status -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Orders by Status</h2>
+            <span class="panel-subtitle">Count of orders per status</span>
+          </div>
+
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Number of Orders</th>
+              </tr>
+            </thead>
+<tbody>
+  <% if (!ordersByStatus || ordersByStatus.length === 0) { %>
+    <tr>
+      <td colspan="2" class="empty-row">No orders data.</td>
+    </tr>
+  <% } else { %>
+    <% for (let s of ordersByStatus) { %>
+      <% 
+        let statusClass = "";
+
+        if (s.status === "Pending") statusClass = "badge-pending";
+        else if (s.status === "Approved" || 
+                 s.status === "Preparing" || 
+                 s.status === "OutForDelivery") {
+          statusClass = "badge-approved";
+        }
+        else if (s.status === "Completed") statusClass = "badge-completed";
+        else if (s.status === "Cancelled") statusClass = "badge-cancelled";
+      %>
+
+      <tr>
+        <td>
+          <span class="badge <%= statusClass %>"><%= s.status %></span>
+        </td>
+        <td><%= s.num_orders %></td>
+      </tr>
+    <% } %>
+  <% } %>
+</tbody>
+
+          </table>
+        </div>
+
+        <!-- Sales by Category -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Sales by Category</h2>
+            <span class="panel-subtitle">Total revenue per category</span>
+          </div>
+
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Revenue ($)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (!salesByCategory || salesByCategory.length === 0) { %>
+                <tr>
+                  <td colspan="2" class="empty-row">No category sales data.</td>
+                </tr>
+              <% } else { %>
+                <% for (let c of salesByCategory) { %>
+                  <tr>
+                    <td><%= c.category_name %></td>
+                    <td><%= Number(c.revenue || 0).toFixed(2) %></td>
+                  </tr>
+                <% } %>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

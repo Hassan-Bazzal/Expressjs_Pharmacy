@@ -1,0 +1,42 @@
+  <header>
+  <div class="container">
+    <nav class="nav">
+      <div class="nav-left">
+        <div class="logo-pill">G</div>
+        <div class="brand-text">
+          <span>GreenLife Pharmacy</span>
+        </div>
+      </div>
+
+      <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+
+      <div class="nav-links">
+        <a href="/shops/index">Home</a>
+        <a href="/shops/shop">Shop</a>
+        <% if(isAuthenticated) { %>
+        <a href="/orders/myorders">My Orders</a>
+        <a href="/prescriptions/my-prescriptions">My Prescriptions</a>
+        <% } %>
+        <a href="/shops/aboutus">About Us</a>
+        <a href="/shops/contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+<% if(isAuthenticated) { %>
+        <!-- CART BUTTON ADDED -->
+        <button class="btn btn-outline" onclick="location.href='/carts/cart'" class="active">
+          🛒 Cart
+        </button>
+<% }else { %>
+        <button class="btn btn-outline" onclick="location.href='/auth/login'">Login</button>
+        <button class="btn btn-solid" onclick="location.href='/auth/register'">Sign Up</button>
+<% } %>
+        <% if (isAuthenticated) { %>
+        <form action="/auth/logout" method="post">
+                    <button class="btn-logout" type="submit">logout</button>
+                </form>
+<% } %>
+      </div>
+    </nav>
+  </div>
+</header>

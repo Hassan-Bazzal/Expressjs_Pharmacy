@@ -1,0 +1,24 @@
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <div class="admin-logo-pill">G</div>
+        <div>
+          <div class="admin-brand-name">GreenLife Admin</div>
+          <div class="admin-brand-sub">Pharmacy Dashboard</div>
+        </div>
+      </div>
+
+      <nav class="admin-menu">
+        <a href="/admins/admin-dashboard" class="<%= activePage === 'dashboard' ? 'active' : '' %>">Dashboard</a>
+        <a href="/admins/admin-products" class="<%= activePage === 'products' ? 'active' : '' %>">Products</a>
+        <a href="/admins/admin-orders" class="<%= activePage === 'orders' ? 'active' : '' %>">Orders</a>
+        <%if (userRole === 'pharmacist') { %>
+        <a href="/admins/admin-prescriptions" class="<%= activePage === 'prescriptions' ? 'active' : '' %>">Prescriptions</a>
+        <% } %>
+        <a href="/admins/admin-reports" class="<%= activePage === 'reports' ? 'active' : '' %>">Reports</a>
+        <% if (isAuthenticated) { %>
+         <form action="/auth/logout" method="post">
+                    <button class="logout-btn" type="submit">logout</button>
+                </form>
+        <% } %>
+      </nav>
+    </aside>

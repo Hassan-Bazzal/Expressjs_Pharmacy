@@ -1,0 +1,252 @@
+:root {
+  --primary: #16a34a;
+  --primary-dark: #0f7a37;
+  --accent: #22c55e;
+  --bg: #f6fdf8;
+  --text: #093018;
+  --muted: #657c6f;
+  --white: #ffffff;
+  --shadow-soft: 0 8px 20px rgba(22, 163, 74, 0.15);
+}
+
+/* BASIC RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* CONTAINER */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* NAVBAR */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(245, 253, 247, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 rgba(15, 118, 110, 0.06);
+  margin-bottom: 20px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-pill {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.brand-text span:first-child {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.brand-text span:last-child {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.btn-logout {
+  padding: 7px 14px;
+  background: #dc2626; /* red-600 */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.1s ease;
+}
+
+.btn-logout:hover {
+  background: #b91c1c; /* red-700 */
+  transform: scale(1.03);
+}
+
+.btn-logout:active {
+  background: #7f1d1d; /* red-800 */
+  transform: scale(0.97);
+}
+
+.logout-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: #e2e8f0;
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-radius: 6px;
+  margin-top: 12px;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.logout-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateX(4px);
+}
+
+.logout-btn:active {
+  background: rgba(255, 255, 255, 0.25);
+}
+/* NAV LINKS */
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  position: relative;
+  transition: 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary-dark);
+}
+
+/* UNDERLINE EFFECT */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  border-radius: 10px;
+  transition: 0.25s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 18px;
+}
+
+/* LOGIN / SIGN UP BUTTONS */
+.nav-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary-dark);
+}
+
+.btn-outline:hover {
+  background: rgba(22, 163, 74, 0.1);
+}
+
+.btn-solid {
+  background: var(--primary);
+  color: white;
+  border: none;
+}
+
+.btn-solid:hover {
+  background: var(--primary-dark);
+}
+
+/* MOBILE MENU (not required now but ready) */
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+.admin-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.admin-menu a,
+.admin-menu .btn-logout {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #e5f3ea;
+  text-decoration: none;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Hover for all links + logout */
+.admin-menu a:hover,
+.admin-menu .btn-logout:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ✅ ACTIVE LINK STYLE */
+.admin-menu a.active {
+  background: #ffffff;
+  color: #15803d;         /* green text */
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.18);
+}
+
+
+@media (max-width: 900px) {
+  .nav-links,
+  .nav-actions {
+    display: none;
+  }
+  .nav-toggle {
+    display: block;
+  }
+}
+

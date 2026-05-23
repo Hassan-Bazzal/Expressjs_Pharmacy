@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Manage Prescriptions - GreenLife Pharmacy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  
+  <link rel="stylesheet" href="/main.css" />
+  
+  <link rel="stylesheet" href="/admin-prescriptions.css" />
+</head>
+<body>
+
+  <div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <%- include('includes/admin-sidebar.ejs') %>
+
+    <!-- MAIN AREA -->
+    <main class="admin-main">
+
+      <!-- TOP BAR -->
+      <header class="admin-topbar">
+        <div>
+          <h1>Manage Prescriptions</h1>
+          <p>Review and approve customer prescriptions.</p>
+        </div>
+        <div class="admin-topbar-user">
+          <span class="admin-user-name">Admin</span>
+        </div>
+      </header>
+
+      <% if (errorMessage) { %>
+        <p style="color:red; margin:0 0 10px 10px;"><%= errorMessage %></p>
+      <% } %>
+
+      <!-- LAYOUT: LIST + DETAILS -->
+      <section class="presc-layout">
+
+        <!-- LEFT: PRESCRIPTIONS LIST -->
+        <div class="panel presc-list-panel">
+          <div class="panel-header">
+            <h2>Prescriptions</h2>
+
+            <!-- server-side filter/search -->
+            <form class="filter-row" action="/admins/admin-prescriptions" method="get">
+              <select id="prescStatusFilter" name="status">
+                <option value="All" <%= activeStatus === "All" ? "selected" : "" %>>All statuses</option>
+                <option value="Pending"  <%= activeStatus === "Pending" ? "selected" : "" %>>Pending</option>
+                <option value="Approved" <%= activeStatus === "Approved" ? "selected" : "" %>>Approved</option>
+                <option value="Rejected" <%= activeStatus === "Rejected" ? "selected" : "" %>>Rejected</option>
+              </select>
+              <input
+                type="text"
+                id="prescSearch"
+                class="search-input"
+                name="user"
+                placeholder="Search by user..."
+                value="<%= userSearch || '' %>"
+              >
+              <button type="submit" class="btn-small">Filter</button>
+            </form>
+          </div>
+
+          <table class="admin-table" id="prescTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Uploaded</th>
+                <th>Status</th>
+                <th>Medicine</th>
+                <th>Review</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (!prescriptions || prescriptions.length === 0) { %>
+                <tr>
+                  <td colspan="6" class="empty-row">No prescriptions found.</td>
+                </tr>
+              <% } else { %>
+                <% for (let p of prescriptions) { %>
+                  <%
+                    let badgeClass = "badge";
+                    if (p.status === "Pending")  badgeClass += " badge-pending";
+                    if (p.status === "Approved") badgeClass += " badge-approved";
+                    if (p.status === "Rejected") badgeClass += " badge-rejected";
+
+                    let rowClass = "";
+                    if (selectedPrescriptionId && selectedPrescriptionId == p.id) {
+                      rowClass = "active-row"; // optional highlight via CSS
+                    }
+                  %>
+                  <tr class="<%= rowClass %>">
+                    <td><%= p.id %></td>
+                    <td><%= p.user_name %></td>
+                    <td><%= p.uploaded_at %></td>
+                    <td><span class="<%= badgeClass %>"><%= p.status %></span></td>
+                    <td><%= p.related_medicine || "N/A" %></td>
+                    <td>
+                      <a
+                        href="/admins/admin-prescriptions?prescriptionId=<%= p.id %>&status=<%= activeStatus %>&user=<%= userSearch || '' %>"
+                        class="btn-small review-btn"
+                      >
+                        Review
+                      </a>
+                    </td>
+                  </tr>
+                <% } %>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- RIGHT: PRESCRIPTION DETAILS -->
+        <div class="panel presc-details-panel">
+          <div class="panel-header">
+            <h2>Prescription Details</h2>
+          </div>
+
+          <div class="presc-details">
+            <% if (!selectedPrescription) { %>
+              <p class="details-note">Select a prescription from the left to review it.</p>
+            <% } else { %>
+
+              <%
+                let detailBadgeClass = "badge";
+                if (selectedPrescription.status === "Pending")  detailBadgeClass += " badge-pending";
+                if (selectedPrescription.status === "Approved") detailBadgeClass += " badge-approved";
+                if (selectedPrescription.status === "Rejected") detailBadgeClass += " badge-rejected";
+              %>
+
+              <div class="details-section">
+                <h3>Info</h3>
+                <p><strong>ID:</strong> <span id="detailId"><%= selectedPrescription.id %></span></p>
+                <p><strong>Uploaded:</strong> <span id="detailUploaded"><%= selectedPrescription.uploaded_at %></span></p>
+                <p><strong>Status:</strong>
+                  <span id="detailStatusBadge" class="<%= detailBadgeClass %>">
+                    <%= selectedPrescription.status %>
+                  </span>
+                </p>
+                <p>
+                  <strong>Pharmacist Comment:</strong>
+                  <span id="detailMedicine"><%= selectedPrescription.pharmacist_comment || "N/A" %></span>
+                </p>
+                <p>
+                  <strong>File:</strong>
+                  <% if (selectedPrescription.file_path) { %>
+                    <a href="/<%= selectedPrescription.file_path %>" id="detailFileLink" target="_blank">Open file</a>
+                  <% } else { %>
+                    <span id="detailFileLink">No file</span>
+                  <% } %>
+                </p>
+              </div>
+
+              <div class="details-section">
+                <h3>User</h3>
+                <p><strong>Name:</strong> <span id="detailUser"><%= selectedPrescription.user_name %></span></p>
+                <p><strong>Email:</strong> <span id="detailEmail"><%= selectedPrescription.user_email %></span></p>
+                <p><strong>Phone:</strong> <span id="detailPhone"><%= selectedPrescription.user_phone || "N/A" %></span></p>
+              </div>
+
+            
+
+              <div class="details-section">
+  <h3>Pharmacist Comment</h3>
+
+  
+  <form
+    method="POST"
+    action="/admins/admin-prescriptions/<%= selectedPrescription.id %>/review"
+  >
+    
+    <input type="hidden" name="id" value="<%= selectedPrescription.id %>">
+
+    <textarea
+      id="detailComment"
+      name="pharmacist_comment"            
+      rows="3"
+      placeholder="Write a comment visible to the customer..."
+    ><%= selectedPrescription.pharmacist_comment || "" %></textarea>
+
+    <div class="details-section" style="margin-top: 12px;">
+      <h3>Review Decision</h3>
+
+      <select id="prescStatusSelect" name="status">
+        <option value="Pending"  <%= selectedPrescription.status === "Pending"  ? "selected" : "" %>>Pending</option>
+        <option value="Approved" <%= selectedPrescription.status === "Approved" ? "selected" : "" %>>Approved</option>
+        <option value="Rejected" <%= selectedPrescription.status === "Rejected" ? "selected" : "" %>>Rejected</option>
+      </select>
+
+      <button type="submit" class="btn-main" style="margin-left: 10px;">
+        Save Review
+      </button>
+    </div>
+  </form>
+
+
+
+           
+
+            <% } %>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>404 - Page Not Found</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Global/navbar styles -->
+  <link rel="stylesheet" href="/main.css" />
+  <!-- Page-specific -->
+  <link rel="stylesheet" href="/404.css" />
+</head>
+<body>
+
+  <!-- NAVBAR (HTML only, styled in main.css) -->
+<%- include('includes/navigation.ejs') %>
+
+  <!-- MAIN 404 CONTENT -->
+  <main class="not-found container">
+    <div class="not-found-card">
+      <h1>404</h1>
+      <h2>Page Not Found</h2>
+      <p>
+        The page you're looking for doesn't exist or has been moved.
+        Let’s get you back on track.
+      </p>
+
+      <button class="btn-home" onclick="location.href='/shops/index'">
+        ⬅ Back to Home
+      </button>
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    © 2025 GreenLife Pharmacy – All Rights Reserved.
+  </footer>
+
+</body>
+</html>

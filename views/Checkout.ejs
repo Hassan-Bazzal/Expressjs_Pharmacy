@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Checkout - GreenLife Pharmacy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Global/navbar styles -->
+  <link rel="stylesheet" href="/main.css" />
+  <!-- Page-specific styles -->
+  <link rel="stylesheet" href="/checkout.css" />
+</head>
+<body>
+
+  <!-- NAVBAR (HTML ONLY, STYLES IN main.css) -->
+<%- include('includes/navigation.ejs') %>
+
+  <!-- CHECKOUT CONTENT -->
+  <main class="checkout-main container">
+
+    <div class="checkout-title">
+      <h1>Checkout</h1>
+      <p>Enter your details and confirm your order.</p>
+    </div>
+
+    <div class="checkout-layout">
+      <!-- LEFT: SHIPPING / CONTACT FORM -->
+      <section class="checkout-box">
+        <h2>Shipping Information</h2>
+
+        <form class="checkout-form" method="POST" action="/orders/place-order">
+
+          <div class="checkout-row">
+            <div class="checkout-group">
+              <label for="fullName">Full name</label>
+              <input type="text" id="fullName" placeholder="Example: Hassan Bazzal" name="fullName" required>
+            </div>
+            <div class="checkout-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" placeholder="+961 ..." name="phone" required>
+            </div>
+          </div>
+
+          <div class="checkout-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="you@example.com" name="email" required>
+          </div>
+
+          <div class="checkout-row">
+            <div class="checkout-group">
+              <label for="city">City</label>
+              <input type="text" id="city" placeholder="Beirut" name="city" required>
+            </div>
+            <div class="checkout-group">
+              <label for="area">Area</label>
+              <input type="text" id="area" placeholder="Street / Area" name="area" required>
+            </div>
+          </div>
+
+          <div class="checkout-group">
+            <label for="address">Full address</label>
+            <input type="text" id="address" placeholder="Building, floor, nearest landmark" name="address" required>
+          </div>
+
+          <div class="checkout-group">
+            <label for="notes">Order notes (optional)</label>
+            <textarea id="notes" rows="3" placeholder="Example: Please call when you arrive." name="notes"></textarea>
+          </div>
+
+          <h2>Payment Method</h2>
+
+          <div class="checkout-group checkout-payment">
+            <label>
+              <input type="radio" name="payment" value="cod" checked>
+              Cash on Delivery
+            </label>
+            <label>
+              <input type="radio" name="payment" value="card">
+              Card on Delivery
+            </label>
+          </div>
+
+          
+          <button type="submit" class="checkout-btn">Place Order</button>
+        </form>
+      </section>
+
+      
+      <aside class="checkout-summary">
+        <h2>Order Summary</h2>
+
+        
+<% if (cartItems && cartItems.length > 0) { %>
+
+  <% for (let i = 0; i < cartItems.length; i++) { %>
+    <div class="summary-item">
+      <div>
+        <p class="item-name"><%= cartItems[i].name %></p>
+        <p class="item-qty">Qty: <%= cartItems[i].quantity %></p>
+      </div>
+      <p class="item-price">
+        $<%= cartItems[i].price * cartItems[i].quantity %>
+      </p>
+    </div>
+  <% } %>
+
+  <div class="summary-line">
+    <span>Items total</span>
+    <span>$<%= itemsTotal %></span>
+  </div>
+
+  <div class="summary-line">
+    <span>Delivery</span>
+    <span>$<%= deliveryCost %></span>
+  </div>
+
+  <div class="summary-line summary-total">
+    <span>Total</span>
+    <span>$<%= orderTotal %></span>
+  </div>
+
+<% } else { %>
+  <p>Your cart is empty.</p>
+<% } %>
+
+
+        <button class="summary-btn" type="button" onclick="location.href='/carts/cart'">
+          ← Back to Cart
+        </button>
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="checkout-footer">
+    © 2025 GreenLife Pharmacy – All Rights Reserved.
+  </footer>
+
+</body>
+</html>

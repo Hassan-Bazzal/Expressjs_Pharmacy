@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Orders - GreenLife Pharmacy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fonts (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Global/navbar styles -->
+  <link rel="stylesheet" href="/main.css" />
+  <!-- Page-specific styles -->
+  <link rel="stylesheet" href="/myorders.css" />
+</head>
+<body>
+
+ 
+<%- include('includes/navigation.ejs') %>
+
+  <!-- MAIN CONTENT -->
+  <main class="orders-main container">
+    <div class="orders-title">
+      <h1>My Orders</h1>
+      <p>Here you can see all your previous and current orders.</p>
+    </div>
+
+    <section class="orders-list">
+
+      <% if (typeof errorMessage !== "undefined" && errorMessage) { %>
+        <p style="color:red; margin-bottom:10px;"><%= errorMessage %></p>
+      <% } %>
+
+      <% if (!orders || orders.length === 0) { %>
+        <p>You have no orders yet.</p>
+      <% } else { %>
+
+        <% for (let i = 0; i < orders.length; i++) { 
+             const order = orders[i];
+             let statusClass = "";
+
+             if (order.status === "Pending") {
+               statusClass = "status-pending";
+             } else if (order.status === "Approved") {
+               statusClass = "status-approved";
+             } else if (order.status === "Completed") {
+               statusClass = "status-completed";
+             } else if (order.status === "Cancelled") {
+               statusClass = "status-cancelled";
+             } else {
+               statusClass = "status-pending";
+             }
+        %>
+
+          <article class="order-card">
+            <div class="order-header">
+              <div>
+                <p class="order-id">Order #<%= order.order_id %></p>
+                <p class="order-date">
+                  Placed on:
+                  <%= order.formatted_date || order.order_date %>
+                </p>
+              </div>
+              <span class="order-status <%= statusClass %>">
+                <%= order.status %>
+              </span>
+            </div>
+
+            <div class="order-body">
+              <p class="order-items">
+                Items:
+                <%= order.items_list || "Items info not available" %>
+              </p>
+              <p class="order-total">
+                Total: <strong>$<%= order.total_price %></strong>
+              </p>
+            </div>
+
+            <div class="order-footer">
+              <button
+                class="order-details-btn"
+                type="button"
+                onclick="location.href='/orders/orderdetails/<%= order.order_id %>'"
+              >
+                View Details
+              </button>
+            </div>
+          </article>
+
+        <% } %>
+
+      <% } %>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="page-footer">
+    © 2025 GreenLife Pharmacy – All Rights Reserved.
+  </footer>
+
+</body>
+</html>

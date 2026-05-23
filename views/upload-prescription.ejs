@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Upload Prescription - GreenLife Pharmacy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fonts (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Global/navbar styles -->
+  <link rel="stylesheet" href="/main.css" />
+  <!-- Page-specific styles -->
+  <link rel="stylesheet" href="/uploadprescription.css" />
+</head>
+<body>
+
+  <!-- NAVBAR (HTML only – styled in main.css) -->
+<%- include('includes/navigation.ejs') %>
+
+  <!-- MAIN CONTENT -->
+  <main class="presc-main container">
+
+    <section class="presc-card">
+      <h1>Upload Prescription</h1>
+      <p class="presc-text">
+        Upload a clear image or PDF of your prescription. Our pharmacist will review it
+        and approve your order if everything is correct.
+      </p>
+
+      <form class="presc-form" method="POST" action="/prescriptions/upload" enctype="multipart/form-data">
+        <div class="presc-group">
+          <label for="prescFile">Prescription file</label>
+          <input type="file" id="prescFile" name="image" accept="image/*,.pdf" required>
+          <p class="field-hint">
+            Accepted formats: JPG, PNG, PDF. Max size will be checked later in backend.
+          </p>
+        </div>
+
+        <div class="presc-group">
+          <label for="relatedMedicine">Related medicine (optional)</label>
+          <input
+            type="text"
+            id="relatedMedicine"
+            name="relatedMedicine"
+            placeholder="Example: Blood Pressure Medication"
+          >
+        </div>
+        <div class="presc-group">
+          <label for="notes">Notes for pharmacist (optional)</label>
+          <textarea
+            id="notes"
+            name="notes"
+            rows="3"
+            placeholder="Example: Patient has diabetes, please check compatibility."
+          ></textarea>
+        </div>
+
+        <button type="submit" class="presc-btn">Submit Prescription</button>
+
+        <p class="presc-small-link">
+          You can track the status of your prescriptions on the
+          <a href="/prescriptions/my">My Prescriptions</a> page.
+        </p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="page-footer">
+    © 2025 GreenLife Pharmacy – All Rights Reserved.
+  </footer>
+
+</body>
+</html>
